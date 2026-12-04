@@ -1,0 +1,585 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #141414;
+    color: #f0f0f0;
+}
+
+a {
+    text-decoration: none;
+    color: #f0f0f0;
+}
+
+/* =====================================================
+1. HEADER & HAMBURGER MENU (Mobile First -> Tablet -> Desktop)
+   ===================================================== */
+.main-header {
+    background-color: #0d0d0d;
+    border-bottom: 1px solid #d4af37;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d4af37;
+    letter-spacing: 3px;
+}
+
+.menu-toggle {
+    background-color: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-toggle:hover {
+    background-color: #d4af37;
+    color: #141414;
+}
+
+.navbar {
+    display: none;
+    width: 100%;
+}
+
+.navbar.nav-open {
+    display: block;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.nav-link {
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #d4af37;
+}
+
+/* =====================================================
+2. ANIMATED BANNER - HERO (Section 1)
+   ===================================================== */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    z-index: -1;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fade-up 1.5s ease-out;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: #d4af37;
+}
+
+.gold-button {
+    background-color: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 12px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gold-button:hover {
+    background-color: #d4af37;
+    color: #141414;
+}
+
+/* =====================================================
+3. COMMON SECTIONS & 10-IMAGE GALLERY
+   ===================================================== */
+.page-section {
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #262626;
+}
+
+.banner-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.banner-section .section-title,
+.banner-section .care-container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.watch-card {
+    background-color: #1f1f1f;
+    border: 1px solid #333333;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.watch-card:hover {
+    border-color: #d4af37;
+    transform: scale(1.04);
+}
+
+.watch-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.watch-name {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #d4af37;
+}
+
+/* =====================================================
+4. SPECS TABLE & CARE LISTS (Sections 2 and 3)
+   ===================================================== */
+.specs-container,
+.care-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.table-box,
+.info-aside,
+.list-box {
+    background-color: #1f1f1f;
+    border: 1px solid #333333;
+    padding: 25px;
+    flex: 1;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.box-subtitle {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #444444;
+    padding: 10px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #d4af37;
+    color: #141414;
+}
+
+.simple-list {
+    padding-left: 20px;
+    line-height: 2;
+}
+
+/* =====================================================
+5. CRUD SECTION (Section 4)
+   ===================================================== */
+.crud-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.form-box,
+.inventory-box {
+    background-color: #1f1f1f;
+    border: 1px solid #333333;
+    padding: 25px;
+}
+
+.watch-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 14px;
+    color: #d4af37;
+    font-weight: bold;
+}
+
+.form-input {
+    background-color: #141414;
+    border: 1px solid #444444;
+    color: #f0f0f0;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.input-error {
+    border-color: #e74c3c;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.form-button {
+    width: 100%;
+}
+
+.secondary-button {
+    background-color: transparent;
+    border: 1px solid #888888;
+    color: #f0f0f0;
+    padding: 12px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secondary-button:hover {
+    background-color: #333333;
+}
+
+.hidden {
+    display: none;
+}
+
+.crud-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.crud-card {
+    background-color: #141414;
+    border: 1px solid #333333;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.crud-card:hover {
+    border-color: #d4af37;
+}
+
+.crud-card-title {
+    color: #d4af37;
+    font-size: 18px;
+}
+
+.crud-card-detail {
+    font-size: 14px;
+    color: #dddddd;
+}
+
+.crud-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.action-button {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #d4af37;
+    background-color: transparent;
+    color: #d4af37;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.action-button:hover {
+    background-color: #d4af37;
+    color: #141414;
+}
+
+.delete-button {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.delete-button:hover {
+    background-color: #e74c3c;
+    color: #f0f0f0;
+}
+
+.empty-message {
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =====================================================
+6. FOOTER
+   ===================================================== */
+.main-footer {
+    background-color: #0d0d0d;
+    border-top: 1px solid #d4af37;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.footer-link {
+    color: #d4af37;
+    text-decoration: underline;
+}
+
+.social-icon {
+    font-size: 20px;
+    margin: 0 10px;
+    color: #d4af37;
+}
+
+/* =====================================================
+7. MEDIA QUERIES (Tablet: 768px | Desktop: 1024px)
+   ===================================================== */
+
+/* Device Size 2: TABLET */
+@media (min-width: 768px) {
+    .header-top {
+        justify-content: center;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .navbar {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+        padding-top: 0;
+    }
+
+    .gallery-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .watch-card {
+        width: 47%;
+    }
+
+    .care-container {
+        flex-direction: row;
+    }
+
+    .form-actions {
+        flex-direction: row;
+    }
+
+    .crud-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .crud-card {
+        width: 48%;
+    }
+
+    .main-footer {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+}
+
+/* Device Size 3: DESKTOP */
+@media (min-width: 1024px) {
+    .main-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 50px;
+    }
+
+    .header-top {
+        width: auto;
+    }
+
+    .navbar {
+        width: auto;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .watch-card {
+        width: 18%;
+    }
+
+    .specs-container,
+    .care-container {
+        flex-direction: row;
+        max-width: 1100px;
+        gap: 35px;
+    }
+
+    .crud-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .form-box {
+        flex: 1;
+    }
+
+    .inventory-box {
+        flex: 2;
+    }
+
+    .crud-card {
+        width: 48%;
+    }
+
+    .main-footer {
+        justify-content: space-between;
+        padding: 30px 50px;
+    }
+}
